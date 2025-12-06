@@ -1,0 +1,71 @@
+interface WeatherDisplayProps {
+  weatherData: any
+  activeMarker: [number, number]
+  isCelsius: boolean
+  isWindSpeedMps: boolean
+  onTemperatureToggle: () => void
+  onWindSpeedToggle: () => void
+  isLoading: boolean
+  error: Error | null
+}
+
+export function WeatherDisplay({
+  weatherData,
+  activeMarker,
+  isCelsius,
+  isWindSpeedMps,
+  onTemperatureToggle,
+  onWindSpeedToggle,
+  isLoading,
+  error,
+}: WeatherDisplayProps) {
+  const convertTemperature = (celsius: number) => {
+    return isCelsius ? Math.round(celsius) : Math.round((celsius * 9 / 5) + 32)
+  }
+
+  const convertWindSpeed = (mps: number) => {
+    return isWindSpeedMps ? Math.round(mps) : Math.round(mps * 2.237)
+  }
+
+  const getTemperatureColor = (celsius: number) => {
+    if (celsius < -10) return '#6b7a99'
+    if (celsius < 0) return '#7b92b3'
+    if (celsius < 10) return '#7fa8c4'
+    if (celsius < 20) return '#8fb399'
+    if (celsius < 30) return '#c9a876'
+    if (celsius < 40) return '#b87a6e'
+    return '#a96b6b'
+  }
+
+  if (isLoading) return <p>Loading weather...</p>
+  if (error) return <p>Error: {error.message}</p>
+  if (!weatherData) return null
+
+  return (
+    <div className='w-full p-8 border border-[#6f6f6f] rounded-lg'>
+      <div className='flex flex-col items-center'>
+        <h2 className='text-4xl text-center font-bold'>{weatherData.name}, {weatherData.sys.country}</h2>
+        <p className='text-xs text-[#6f6f6f] mt-1'>({activeMarker[0].toFixed(6)}, {activeMarker[1].toFixed(6)})</p>
+        <div className='grid grid-cols-2 gap-x-12 mt-4 items-center justify-items-center text-center'>
+          <p
+            className='text-5xl font-bold cursor-pointer hover:opacity-70 transition-opacity'
+            style={{ color: getTemperatureColor(weatherData.main.temp) }}
+            onClick={onTemperatureToggle}
+            title="Click to toggle between Celsius and Fahrenheit"
+          >
+            {convertTemperature(weatherData.main.temp)}°{isCelsius ? 'C' : 'F'}
+          </p>
+          <img src={`http://openweathermap.org/img/w/${weatherData.weather[0].icon}.png`} alt="current weather icon" className='h-24 w-auto' />
+          <p
+            className='flex cursor-pointer hover:opacity-70 transition-opacity'
+            onClick={onWindSpeedToggle}
+            title="Click to toggle between m/s and mph"
+          >
+            Windspeed:<span className='font-bold mx-2'>{convertWindSpeed(weatherData.wind.speed)}</span>{isWindSpeedMps ? 'm/s' : 'mph'}
+          </p>
+          <p className='flex capitalize'>{weatherData.weather[0].description}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
