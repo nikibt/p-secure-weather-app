@@ -1,4 +1,7 @@
-import { type WeatherResponse, type GeoCodingResponse } from '../interfaces/index.tsx'
+import {
+  type WeatherResponse,
+  type GeoCodingResponse,
+} from '../interfaces/index.tsx'
 
 const API_KEY = import.meta.env.VITE_OPEN_WEATHER_MAP_API_KEY
 
@@ -17,12 +20,8 @@ export const getWeatherByCoordinates = async (
   return response.json()
 }
 
-export interface GeoCodingResult {
-
-}
-
 export const getCoordsByCityName = async (
-  city: string,
+  city: string
 ): Promise<GeoCodingResponse[]> => {
   const response = await fetch(
     `http://api.openweathermap.org/geo/1.0/direct?q=${city}&appid=${API_KEY}`

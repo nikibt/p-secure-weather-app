@@ -10,9 +10,13 @@ import { SearchForm } from './components/SearchForm'
 // Fix default icon paths for Vite
 delete (L.Icon.Default.prototype as any)._getIconUrl
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: new URL('leaflet/dist/images/marker-icon-2x.png', import.meta.url).href,
+  iconRetinaUrl: new URL(
+    'leaflet/dist/images/marker-icon-2x.png',
+    import.meta.url
+  ).href,
   iconUrl: new URL('leaflet/dist/images/marker-icon.png', import.meta.url).href,
-  shadowUrl: new URL('leaflet/dist/images/marker-shadow.png', import.meta.url).href,
+  shadowUrl: new URL('leaflet/dist/images/marker-shadow.png', import.meta.url)
+    .href,
 })
 
 function App() {
@@ -22,7 +26,11 @@ function App() {
   const [isWindSpeedMps, setIsWindSpeedMps] = useState(true)
   const mapRef = useRef<L.Map>(null)
 
-  const { data: weatherData, isLoading, error } = useQuery({
+  const {
+    data: weatherData,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['weather', activeMarker[0], activeMarker[1]],
     queryFn: () => getWeatherByCoordinates(activeMarker[0], activeMarker[1]),
   })
@@ -37,7 +45,7 @@ function App() {
       />
 
       <div className="h-full overflow-y-auto flex flex-col grow p-20 space-y-8">
-        <div className='flex flex-col justify-center items-center grow'>
+        <div className="flex flex-col justify-center items-center grow">
           <WeatherDisplay
             weatherData={weatherData}
             activeMarker={activeMarker}
@@ -48,7 +56,11 @@ function App() {
             isLoading={isLoading}
             error={error as Error | null}
           />
-          {weatherData && <p className='text-xs text-[#6f6f6f] mt-1 self-start'>Click on units to change metrics</p>}
+          {weatherData && (
+            <p className="text-xs text-[#6f6f6f] mt-1 self-start">
+              Click on units to change metrics
+            </p>
+          )}
         </div>
         <SearchForm onLocationFound={setActiveMarker} />
       </div>

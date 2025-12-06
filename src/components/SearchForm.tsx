@@ -39,12 +39,22 @@ export function SearchForm({ onLocationFound }: SearchFormProps) {
 
   return (
     <div>
-      <img src={logo} alt="P-secure logo" className='text-center' />
+      <img src={logo} alt="P-secure logo" className="text-center" />
       <h1>Weather app</h1>
-      <h2 className='mb-4'>Click on the map or search for a specific location to get the current weather.</h2>
-      <form className='flex flex-col' onSubmit={handleSearchLocation}>
-        <input className='border px-4 py-2 rounded-md' type="text" placeholder='Search by city or langitude, longitude' name='location-input' />
-        <button className='mt-4' type="submit">Search</button>
+      <h2 className="mb-4">
+        Click on the map or search for a specific location to get the current
+        weather.
+      </h2>
+      <form className="flex flex-col" onSubmit={handleSearchLocation}>
+        <input
+          className="border px-4 py-2 rounded-md"
+          type="text"
+          placeholder="Search by city or langitude, longitude"
+          name="location-input"
+        />
+        <button className="mt-4" type="submit">
+          Search
+        </button>
       </form>
     </div>
   )

@@ -1,5 +1,11 @@
 import { useEffect } from 'react'
-import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet'
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  useMapEvents,
+} from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
@@ -10,7 +16,11 @@ interface WeatherMapProps {
   mapRef: React.MutableRefObject<L.Map | null>
 }
 
-function MapClickHandler({ onMapClick }: { onMapClick: (latlng: [number, number]) => void }) {
+function MapClickHandler({
+  onMapClick,
+}: {
+  onMapClick: (latlng: [number, number]) => void
+}) {
   const map = useMapEvents({
     click(e) {
       const lat = parseFloat(e.latlng.lat.toFixed(6))
@@ -21,7 +31,12 @@ function MapClickHandler({ onMapClick }: { onMapClick: (latlng: [number, number]
   return null
 }
 
-export function WeatherMap({ position, activeMarker, onMarkerChange, mapRef }: WeatherMapProps) {
+export function WeatherMap({
+  position,
+  activeMarker,
+  onMarkerChange,
+  mapRef,
+}: WeatherMapProps) {
   useEffect(() => {
     if (mapRef.current) {
       mapRef.current.setView(activeMarker, mapRef.current.getZoom())
@@ -30,7 +45,13 @@ export function WeatherMap({ position, activeMarker, onMarkerChange, mapRef }: W
 
   return (
     <div className="w-[80vw]">
-      <MapContainer center={position} zoom={13} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }} ref={mapRef}>
+      <MapContainer
+        center={position}
+        zoom={13}
+        scrollWheelZoom={true}
+        style={{ height: '100%', width: '100%' }}
+        ref={mapRef}
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
