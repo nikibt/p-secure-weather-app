@@ -40,7 +40,7 @@ function App() {
 
   useEffect(() => {
     if (mapRef.current) {
-      mapRef.current.setView(activeMarker, 13)
+      mapRef.current.setView(activeMarker, mapRef.current.getZoom())
     }
   }, [activeMarker])
 
