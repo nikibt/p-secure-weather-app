@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import './App.css'
 import logo from './assets/p-secure-logo.svg'
 import { getCoordsByCityName, getWeatherByCoordinates } from './api/open-weather-map'
 
@@ -85,6 +84,16 @@ function App() {
     return isWindSpeedMps ? Math.round(mps) : Math.round(mps * 2.237)
   }
 
+  const getTemperatureColor = (celsius: number) => {
+    if (celsius < -10) return '#6b7a99'
+    if (celsius < 0) return '#7b92b3'
+    if (celsius < 10) return '#7fa8c4'
+    if (celsius < 20) return '#8fb399'
+    if (celsius < 30) return '#c9a876'
+    if (celsius < 40) return '#b87a6e'
+    return '#a96b6b'
+  }
+
   return (
     <>
       <div className="w-[80vw]">
@@ -116,13 +125,14 @@ function App() {
           {error && <p>Error: {(error as Error).message}</p>}
           {weatherData && (
             <>
-              <div className='w-full py-8 border border-[#6f6f6f] rounded-lg'>
+              <div className='w-full p-8 border border-[#6f6f6f] rounded-lg'>
                 <div className='flex flex-col items-center'>
-                  <h2 className='text-4xl font-bold'>{weatherData.name}, {weatherData.sys.country}</h2>
+                  <h2 className='text-4xl text-center font-bold'>{weatherData.name}, {weatherData.sys.country}</h2>
                   <p className='text-xs text-[#6f6f6f] mt-1'>({activeMarker[0].toFixed(6)}, {activeMarker[1].toFixed(6)})</p>
                   <div className='grid grid-cols-2 gap-x-12 mt-4 items-center justify-items-center text-center'>
                     <p
-                      className='text-5xl font-bold text-[#1b8a95] cursor-pointer hover:opacity-70 transition-opacity'
+                      className='text-5xl font-bold cursor-pointer hover:opacity-70 transition-opacity'
+                      style={{ color: getTemperatureColor(weatherData.main.temp) }}
                       onClick={() => setIsCelsius(!isCelsius)}
                       title="Click to toggle between Celsius and Fahrenheit"
                     >
