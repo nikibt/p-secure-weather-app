@@ -52,9 +52,6 @@ export function SearchForm({ onLocationFound }: SearchFormProps) {
           placeholder="Search by city or langitude, longitude"
           name="location-input"
         />
-        <button className="mt-4" type="submit">
-          Search
-        </button>
       </form>
     </div>
   )

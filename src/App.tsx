@@ -33,18 +33,13 @@ function App() {
   } = useQuery({
     queryKey: ['weather', activeMarker[0], activeMarker[1]],
     queryFn: () => getWeatherByCoordinates(activeMarker[0], activeMarker[1]),
+    staleTime: 5 * 60 * 1000,
   })
 
   return (
     <>
-      <WeatherMap
-        position={position}
-        activeMarker={activeMarker}
-        onMarkerChange={setActiveMarker}
-        mapRef={mapRef}
-      />
-
       <div className="h-full overflow-y-auto flex flex-col grow p-20 space-y-8">
+        <SearchForm onLocationFound={setActiveMarker} />
         <div className="flex flex-col justify-center items-center grow">
           <WeatherDisplay
             weatherData={weatherData}
@@ -62,8 +57,14 @@ function App() {
             </p>
           )}
         </div>
-        <SearchForm onLocationFound={setActiveMarker} />
       </div>
+
+      <WeatherMap
+        position={position}
+        activeMarker={activeMarker}
+        onMarkerChange={setActiveMarker}
+        mapRef={mapRef}
+      />
     </>
   )
 }

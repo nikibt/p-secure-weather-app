@@ -28,12 +28,13 @@ export function WeatherDisplay({
   }
 
   const getTemperatureColor = (celsius: number) => {
-    if (celsius < -10) return '#6b7a99'
-    if (celsius < 0) return '#7b92b3'
-    if (celsius < 10) return '#7fa8c4'
-    if (celsius < 20) return '#8fb399'
-    if (celsius < 30) return '#c9a876'
-    if (celsius < 40) return '#b87a6e'
+    const roundedCelsius = Math.round(celsius)
+    if (roundedCelsius < -10) return '#6b7a99'
+    if (roundedCelsius < 0) return '#7b92b3'
+    if (roundedCelsius < 10) return '#7fa8c4'
+    if (roundedCelsius < 20) return '#8fb399'
+    if (roundedCelsius < 30) return '#c9a876'
+    if (roundedCelsius < 40) return '#b87a6e'
     return '#a96b6b'
   }
 
@@ -42,7 +43,10 @@ export function WeatherDisplay({
   if (!weatherData) return null
 
   return (
-    <div className="w-full p-8 border border-[#6f6f6f] rounded-lg">
+    <div
+      className="w-full p-8 border-2 rounded-lg"
+      style={{ borderColor: getTemperatureColor(weatherData.main.temp) }}
+    >
       <div className="flex flex-col items-center">
         <h2 className="text-4xl text-center font-bold">
           {weatherData.name}, {weatherData.sys.country}
