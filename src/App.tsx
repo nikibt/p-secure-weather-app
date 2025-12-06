@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -19,12 +19,30 @@ L.Icon.Default.mergeOptions({
     .href,
 })
 
+const DEFAULT_POSITION: [number, number] = [55.732587, 12.576023]
+const STORAGE_KEY = 'weatherAppCoordinates'
+
 function App() {
-  const [position] = useState<[number, number]>([51.505, -0.09])
-  const [activeMarker, setActiveMarker] = useState<[number, number]>(position)
+  const [activeMarker, setActiveMarker] = useState<[number, number]>(() => {
+    const savedCoordinates = localStorage.getItem(STORAGE_KEY)
+    if (savedCoordinates) {
+      try {
+        return JSON.parse(savedCoordinates) as [number, number]
+      } catch (error) {
+        console.error('Failed to parse saved coordinates:', error)
+        return DEFAULT_POSITION
+      }
+    }
+    return DEFAULT_POSITION
+  })
   const [isCelsius, setIsCelsius] = useState(true)
   const [isWindSpeedMps, setIsWindSpeedMps] = useState(true)
   const mapRef = useRef<L.Map>(null)
+
+  // Save coordinates to localStorage whenever activeMarker changes
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(activeMarker))
+  }, [activeMarker])
 
   const {
     data: weatherData,
@@ -60,7 +78,7 @@ function App() {
       </div>
 
       <WeatherMap
-        position={position}
+        position={activeMarker}
         activeMarker={activeMarker}
         onMarkerChange={setActiveMarker}
         mapRef={mapRef}
