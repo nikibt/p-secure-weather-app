@@ -1,9 +1,6 @@
 import logo from '../assets/p-secure-logo.svg'
 import { getCoordsByCityName } from '../api/open-weather-map'
-
-interface SearchFormProps {
-  onLocationFound: (marker: [number, number]) => void
-}
+import { type SearchFormProps } from '../interfaces/index.tsx'
 
 export function SearchForm({ onLocationFound }: SearchFormProps) {
   const handleSearchLocation = async (e: React.FormEvent) => {

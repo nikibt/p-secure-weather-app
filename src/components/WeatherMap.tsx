@@ -5,23 +5,17 @@ import {
   Marker,
   Popup,
   useMapEvents,
+  useMap,
 } from 'react-leaflet'
-import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-
-interface WeatherMapProps {
-  position: [number, number]
-  activeMarker: [number, number]
-  onMarkerChange: (marker: [number, number]) => void
-  mapRef: React.MutableRefObject<L.Map | null>
-}
+import { type WeatherMapProps } from '../interfaces/index.tsx'
 
 function MapClickHandler({
   onMapClick,
 }: {
   onMapClick: (latlng: [number, number]) => void
 }) {
-  const map = useMapEvents({
+  useMapEvents({
     click(e) {
       const lat = parseFloat(e.latlng.lat.toFixed(6))
       const lng = parseFloat(e.latlng.lng.toFixed(6))
@@ -31,32 +25,36 @@ function MapClickHandler({
   return null
 }
 
+function MapUpdater({ activeMarker }: { activeMarker: [number, number] }) {
+  const map = useMap()
+
+  useEffect(() => {
+    map.setView(activeMarker, map.getZoom())
+  }, [activeMarker, map])
+
+  return null
+}
+
 export function WeatherMap({
   position,
   activeMarker,
   onMarkerChange,
-  mapRef,
+  className,
 }: WeatherMapProps) {
-  useEffect(() => {
-    if (mapRef.current) {
-      mapRef.current.setView(activeMarker, mapRef.current.getZoom())
-    }
-  }, [activeMarker, mapRef])
-
   return (
-    <div className="w-[80vw]">
+    <section className={className}>
       <MapContainer
         center={position}
         zoom={13}
         scrollWheelZoom={true}
         style={{ height: '100%', width: '100%' }}
-        ref={mapRef}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <MapClickHandler onMapClick={onMarkerChange} />
+        <MapUpdater activeMarker={activeMarker} />
         {activeMarker && (
           <Marker position={activeMarker}>
             <Popup>
@@ -65,6 +63,6 @@ export function WeatherMap({
           </Marker>
         )}
       </MapContainer>
-    </div>
+    </section>
   )
 }

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -37,12 +37,24 @@ function App() {
   })
   const [isCelsius, setIsCelsius] = useState(true)
   const [isWindSpeedMps, setIsWindSpeedMps] = useState(true)
-  const mapRef = useRef<L.Map>(null)
+  const [showMapOnMobile, setShowMapOnMobile] = useState(false)
 
   // Save coordinates to localStorage whenever activeMarker changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(activeMarker))
   }, [activeMarker])
+
+  // Close the map when the active marker changes
+  useEffect(() => {
+    setShowMapOnMobile(false)
+  }, [activeMarker])
+
+  // Reset map visibility on window resize
+  useEffect(() => {
+    const handleResize = () => setShowMapOnMobile(false)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   const {
     data: weatherData,
@@ -56,32 +68,40 @@ function App() {
 
   return (
     <>
-      <div className="h-full overflow-y-auto flex flex-col grow p-20 space-y-8">
+      <section className="fixed md:relative top-0 left-0 h-full w-full md:w-auto overflow-y-auto flex flex-col grow p-8 md:p-20 md:space-y-8 z-0">
         <SearchForm onLocationFound={setActiveMarker} />
-        <div className="flex flex-col justify-center items-center grow">
-          <WeatherDisplay
-            weatherData={weatherData}
-            activeMarker={activeMarker}
-            isCelsius={isCelsius}
-            isWindSpeedMps={isWindSpeedMps}
-            onTemperatureToggle={() => setIsCelsius(!isCelsius)}
-            onWindSpeedToggle={() => setIsWindSpeedMps(!isWindSpeedMps)}
-            isLoading={isLoading}
-            error={error as Error | null}
-          />
-          {weatherData && (
-            <p className="text-xs text-[#6f6f6f] mt-1 self-start">
-              Click on units to change metrics
-            </p>
-          )}
-        </div>
-      </div>
+        <WeatherDisplay
+          weatherData={weatherData}
+          activeMarker={activeMarker}
+          isCelsius={isCelsius}
+          isWindSpeedMps={isWindSpeedMps}
+          onTemperatureToggle={() => setIsCelsius(!isCelsius)}
+          onWindSpeedToggle={() => setIsWindSpeedMps(!isWindSpeedMps)}
+          isLoading={isLoading}
+          error={error as Error | null}
+        />
+        <button
+          className="w-full mt-8 md:hidden"
+          onClick={() => setShowMapOnMobile(true)}
+        >
+          Open map
+        </button>
+      </section>
+
+      {showMapOnMobile && (
+        <div
+          className="fixed inset-0 bg-opacity-30 z-10 md:hidden"
+          onClick={() => setShowMapOnMobile(false)}
+        />
+      )}
 
       <WeatherMap
         position={activeMarker}
         activeMarker={activeMarker}
         onMarkerChange={setActiveMarker}
-        mapRef={mapRef}
+        className={`fixed md:relative top-0 -right-full md:right-0 w-screen md:w-[80vw] h-screen transition-transform duration-300 ease-in-out ${
+          showMapOnMobile ? '-translate-x-[90%]' : 'translate-x-0'
+        } z-20`}
       />
     </>
   )
