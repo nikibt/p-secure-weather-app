@@ -32,8 +32,17 @@ export function WeatherDisplay({
     return '#a96b6b'
   }
 
-  if (isLoading) return <p>Loading weather...</p>
-  if (error) return <p>Error: {error.message}</p>
+  if (isLoading) return <p className="text-center mt-8">Loading weather...</p>
+  if (error)
+    return (
+      <>
+        <p className="text-red-500 mt-8 text-center">
+          An error occurred while fetching weather data:
+          <br /> {error.message}
+          <p>Try reloading the page or enter a new location.</p>
+        </p>
+      </>
+    )
   if (!weatherData) return null
 
   return (
