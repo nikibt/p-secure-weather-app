@@ -11,7 +11,7 @@ export function WeatherDisplay({
   isLoading,
   error,
 }: WeatherDisplayProps) {
-  const [showCoordinates, setShowCoordinates] = useState(true)
+  const [showCoordinates, setShowCoordinates] = useState(false)
 
   const convertTemperature = (celsius: number) => {
     return isCelsius ? Math.round(celsius) : Math.round((celsius * 9) / 5 + 32)
@@ -52,7 +52,7 @@ export function WeatherDisplay({
           </h2>
           <div className="h-4">
             {showCoordinates && (
-              <p className="text-xs text-[#6f6f6f] mt-2">
+              <p className="text-xs text-gray-500 mt-2">
                 {activeMarker[0].toFixed(6)}, {activeMarker[1].toFixed(6)}
               </p>
             )}
@@ -89,7 +89,7 @@ export function WeatherDisplay({
           </div>
         </div>
       </div>
-      <p className="text-xs text-[#6f6f6f] mt-1 self-start">
+      <p className="text-xs text-gray-500 mt-2 self-start">
         Click on units to change metrics
       </p>
     </section>
