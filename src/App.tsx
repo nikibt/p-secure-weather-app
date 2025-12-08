@@ -84,7 +84,7 @@ function App() {
           className="w-full mt-8 md:hidden"
           onClick={() => setShowMapOnMobile(true)}
         >
-          Open map
+          Find location on map
         </button>
       </section>
 
